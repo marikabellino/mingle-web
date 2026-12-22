@@ -1,4 +1,15 @@
 {
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["CFY4YR3WR4.com.mingletheapp.mingle"],
+        "components": [
+          { "/": "/invito", "comment": "Link d'invito al profilo" },
+          { "/": "/invito/*", "comment": "Link d'invito al profilo" }
+        ]
+      }
+    ]
+  },
   "webcredentials": {
     "apps": ["CFY4YR3WR4.com.mingletheapp.mingle"]
   }

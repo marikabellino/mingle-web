@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0D0B0E" />
+<meta name="robots" content="noindex" />
+<title>Aggiungimi su mingle.</title>
+<meta property="og:title" content="Aggiungimi su mingle." />
+<meta property="og:description" content="Un social sulla mappa: lasci un drop nel posto in cui sei e scegli chi lo vede." />
+<meta property="og:type" content="website" />
+<link href="../fonts/fonts.css" rel="stylesheet" />
+<style>
+/*
+  Pagina del link d'invito al profilo: https://mingletheapp.com/invito/?u=USERNAME
+  Chi ha l'app aggiornata la apre direttamente (Universal Link / App Link) e
+  non vede questa pagina. Gli altri trovano:
+   - "Apri il profilo in mingle." (io.echoapp.echo://invito?u=USERNAME);
+   - i link per scaricare l'app.
+*/
+:root{--ink:#0D0B0E;--ink2:#17131A;--paper:#F7F1F4;--muted:#A79CA8;--magenta:#FF3D7F;
+  --spring:cubic-bezier(.34,1.56,.64,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--ink);color:var(--paper);font-family:"Inter",system-ui,-apple-system,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;
+  padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+main{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:flex-start}
+.wordmark{font-family:"Oi",Georgia,serif;font-size:30px;line-height:1;display:flex;align-items:flex-end;gap:2px;margin-bottom:40px;
+  opacity:0;animation:fadeUp .6s ease-out .05s forwards}
+.wordmark i{width:13px;height:13px;border-radius:50%;background:var(--magenta);display:inline-block;margin-bottom:3px}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--magenta);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:38px;margin-bottom:22px;opacity:0;animation:fadeUp .6s ease-out .15s forwards}
+h1{font-weight:900;font-size:44px;line-height:.95;letter-spacing:-.05em;margin-bottom:14px;text-wrap:balance;
+  opacity:0;animation:fadeUp .6s ease-out .25s forwards}
+h1 span{color:var(--magenta);word-break:break-all}
+p.lede{font-size:16px;line-height:1.5;color:var(--muted);margin-bottom:30px;opacity:0;animation:fadeUp .6s ease-out .35s forwards}
+.actions{width:100%;opacity:0;animation:fadeUp .6s ease-out .45s forwards}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 22px;border-radius:999px;font-weight:700;font-size:16.5px;
+  text-decoration:none;transition:transform .25s var(--spring)}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--magenta);color:#fff}
+.btn.store{background:var(--paper);color:var(--ink);margin-top:12px}
+.btn svg{width:20px;height:20px}
+.hint{margin-top:18px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.hint b{color:var(--paper);font-weight:600}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="wordmark" aria-label="mingle.">mingle<i></i></div>
+
+  <div class="avatar" id="avatar" aria-hidden="true">m</div>
+  <h1 id="title">Ti hanno invitato su mingle.</h1>
+  <p class="lede">Un social sulla mappa: lasci un drop – una foto e una frase – nel posto esatto in cui sei e scegli chi lo vede.</p>
+
+  <div class="actions">
+    <a class="btn primary" id="open" href="io.echoapp.echo://invito">Apri il profilo in mingle.</a>
+    <a class="btn store" href="https://apps.apple.com/it/app/mingle/id6843288668">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Scarica da App Store
+    </a>
+    <p class="hint">Su Android arriva a breve su Google Play.<br>
+      Hai appena scaricato l'app? <b>Torna qui e tocca "Apri il profilo"</b>.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var raw = (new URLSearchParams(location.search).get('u') || '').trim().toLowerCase().replace(/^@/, '');
+  if (!/^[a-z0-9._]{1,30}$/.test(raw)) return;
+  var title = document.getElementById('title');
+  title.textContent = '';
+  var name = document.createElement('span');
+  name.textContent = '@' + raw;
+  title.appendChild(name);
+  title.appendChild(document.createTextNode(' ti ha invitato su mingle.'));
+  document.getElementById('avatar').textContent = raw.charAt(0).toUpperCase();
+  document.getElementById('open').href = 'io.echoapp.echo://invito?u=' + encodeURIComponent(raw);
+  document.title = '@' + raw + ' ti ha invitato su mingle.';
+})();
+</script>
+</body>
+</html>
